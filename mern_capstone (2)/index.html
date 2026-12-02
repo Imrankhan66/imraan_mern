@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskpad - Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="top">
+      <div>
+        <h1>Taskpad</h1>
+        <p id="dateText" class="muted"></p>
+      </div>
+      <button id="themeBtn" class="ghost">Dark mode</button>
+    </header>
+
+    <div class="layout">
+
+      <!-- ===== SIDEBAR: stats + categories ===== -->
+      <aside class="panel sidebar">
+        <h2>Progress</h2>
+        <div class="bar"><div id="barFill"></div></div>
+        <p id="progressText" class="muted"></p>
+
+        <div class="stats">
+          <div><strong id="statTotal">0</strong><span>Total</span></div>
+          <div><strong id="statDone">0</strong><span>Done</span></div>
+          <div><strong id="statOverdue">0</strong><span>Overdue</span></div>
+        </div>
+
+        <h2>Categories</h2>
+        <ul id="categoryList" class="cat-list"></ul>
+
+        <h2>Backup</h2>
+        <div class="backup">
+          <button id="exportBtn" class="ghost">Export JSON</button>
+          <button id="importBtn" class="ghost">Import JSON</button>
+          <input id="importFile" type="file" accept=".json" hidden>
+        </div>
+      </aside>
+
+      <!-- ===== MAIN: add form, toolbar, list ===== -->
+      <main class="panel main">
+
+        <form id="taskForm" class="add">
+          <input id="taskInput" type="text" placeholder="What do you need to do?" maxlength="80" autocomplete="off" required>
+          <div class="add-row">
+            <select id="categorySelect" aria-label="Category"></select>
+            <select id="prioritySelect" aria-label="Priority">
+              <option value="low">Low priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="high">High priority</option>
+            </select>
+            <input id="dueInput" type="date" aria-label="Due date">
+            <button type="submit" class="primary">Add task</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+          <select id="sortSelect" aria-label="Sort tasks">
+            <option value="newest">Newest first</option>
+            <option value="due">Due date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+
+        <nav class="tabs" aria-label="Filter by status">
+          <button class="tab active" data-status="all">All</button>
+          <button class="tab" data-status="active">To do</button>
+          <button class="tab" data-status="done">Done</button>
+        </nav>
+
+        <ul id="taskList" class="list"></ul>
+
+        <footer class="bottom">
+          <span id="counter" class="muted"></span>
+          <button id="clearBtn" class="link">Clear completed</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== EDIT POPUP (native <dialog>) ===== -->
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog">
+      <h2>Edit task</h2>
+      <label>Task <input id="editText" type="text" maxlength="80" required></label>
+      <label>Category <select id="editCategory"></select></label>
+      <label>Priority
+        <select id="editPriority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due date <input id="editDue" type="date"></label>
+      <div class="dialog-actions">
+        <button type="button" id="editCancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Small message at the bottom (with Undo) -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
