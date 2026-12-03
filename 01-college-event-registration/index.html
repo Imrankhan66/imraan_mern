@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for the annual campus technology and culture fest.">
+  <title>Campus Connect | Event Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="#home">Campus<span>Connect</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About Event</a>
+        <a href="#schedule">Schedule</a><a href="#registration">Registration</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Annual college fest · 2026</p>
+        <h1>Ideas meet <span>opportunity.</span></h1>
+        <p>Join students, creators and innovators for a day of technology, creativity and connection.</p>
+        <a class="button" href="#registration">Register now</a>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">About the event</p>
+        <h2>One campus. Many possibilities.</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="muted">Campus Connect is a student-led event designed to bring together curious minds. Take part in practical challenges, share ideas and discover something new.</p>
+          <h3>What’s happening?</h3>
+          <ul class="activity-list">
+            <li>Web development challenge</li><li>Project exhibition</li>
+            <li>Quiz and problem-solving contest</li><li>Creative showcase and open mic</li>
+          </ul>
+        </div>
+        <img class="event-image" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1100&q=85" alt="Students attending a conference in an auditorium">
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="schedule">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Plan your day</p><h2>Event schedule</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event Name</th><th>Date</th><th>Time</th><th>Venue</th></tr></thead>
+            <tbody>
+              <tr><td>Opening ceremony</td><td>18 Dec 2026</td><td>09:00 AM</td><td>Main Auditorium</td></tr>
+              <tr><td>Web development challenge</td><td>18 Dec 2026</td><td>10:00 AM</td><td>Computer Lab 2</td></tr>
+              <tr><td>Project exhibition</td><td>18 Dec 2026</td><td>12:00 PM</td><td>Innovation Hall</td></tr>
+              <tr><td>Quiz and open mic</td><td>18 Dec 2026</td><td>02:30 PM</td><td>Seminar Hall</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="registration">
+      <div class="section-heading">
+        <p class="eyebrow">Save your seat</p><h2>Registration form</h2>
+        <p class="muted">Complete the details below. Fields marked required must be filled in.</p>
+      </div>
+      <form id="registrationForm" class="form-card">
+        <div class="form-grid">
+          <label>Full name<input type="text" name="fullName" placeholder="Your full name" minlength="3" required></label>
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+          <label>Phone number<input type="tel" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required></label>
+          <label>Gender
+            <select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>
+          </label>
+          <label>Course / Department
+            <select name="department" required><option value="">Select department</option><option>MCA</option><option>BCA</option><option>BBA</option><option>B.Com</option><option>Other</option></select>
+          </label>
+          <label>Choose an event
+            <select name="event" required><option value="">Select an event</option><option>Web development challenge</option><option>Project exhibition</option><option>Quiz contest</option><option>Creative showcase</option></select>
+          </label>
+          <label class="full-width">Message / comments<textarea name="message" rows="4" placeholder="Anything you would like the organisers to know?"></textarea></label>
+        </div>
+        <div class="form-actions"><button class="button" type="submit">Submit registration</button><button class="button button-ghost" type="reset">Reset</button></div>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">© 2026 Campus Connect · Student Event Team</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
