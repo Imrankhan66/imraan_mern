@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student marks analysis and API user directory.">
+  <title>Student Hub | Marks & Users</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="container header-inner"><a class="brand" href="#">STUDENT<span>HUB</span></a><span>JavaScript assignment · Intermediate</span></div></header>
+  <main class="container">
+    <section class="hero"><p class="eyebrow">Assignment 03</p><h1>Student marks &amp; API user directory</h1><p>Explore array methods, calculate results and fetch live sample user data from an API.</p></section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">Part 1 · Array methods</p><h2>Student result analysis</h2></div><button id="recalculateBtn" class="button secondary">Recalculate</button></div>
+      <div class="stats-grid">
+        <article class="stat"><span>Students</span><strong id="studentCount">5</strong></article>
+        <article class="stat"><span>Passed</span><strong id="passedCount">4</strong></article>
+        <article class="stat"><span>Average marks</span><strong id="averageMarks">62</strong></article>
+      </div>
+      <div class="result-grid">
+        <article class="result-box"><h3>Original marks</h3><p id="originalMarks"></p></article>
+        <article class="result-box"><h3>Passed students (≥ 40)</h3><p id="passedMarks"></p></article>
+        <article class="result-box"><h3>After 5 grace marks</h3><p id="updatedMarks"></p></article>
+      </div>
+      <p class="note">The average is calculated from the original marks using <code>reduce()</code>. Grace marks are shown separately using <code>map()</code>.</p>
+    </section>
+
+    <section class="panel users-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Part 2 · Fetch API</p><h2>Sample user directory</h2><p class="muted">Data source: JSONPlaceholder public API</p></div><button id="fetchUsersBtn" class="button">Fetch Users</button></div>
+      <p id="status" class="status" role="status" aria-live="polite">Click “Fetch Users” to load the sample users.</p>
+      <div id="usersContainer" class="users-grid"></div>
+    </section>
+  </main>
+  <footer>© 2026 Student Hub · Built with HTML, CSS and JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
