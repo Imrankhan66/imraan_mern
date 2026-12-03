@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product information page and JavaScript course manager demo.">
+  <title>TechStore | Product Information</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="container topbar-inner"><a class="logo" href="#">TECH<span>STORE</span></a><span class="top-note">Product details & JavaScript practice</span></div></header>
+  <main class="container">
+    <section class="intro"><p class="eyebrow">Featured product</p><h1>Product Information</h1><p class="subtext">Explore the product details, calculate your order total and view a small JavaScript data-management demo.</p></section>
+
+    <section class="product-card" aria-labelledby="product-name">
+      <div class="product-visual">
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=1000&q=85" alt="Black wireless computer mouse">
+        <span class="stock-badge">In stock · 25 units</span>
+      </div>
+      <div class="product-details">
+        <p class="eyebrow">Computer accessories</p><h2 id="product-name">Wireless Mouse</h2>
+        <p class="description">A comfortable wireless mouse for everyday productivity, study and office work. Its compact design makes it easy to carry.</p>
+        <p class="price">₹<span id="unitPrice">800</span> <small>per unit</small></p>
+        <h3>Key features</h3>
+        <ul class="features"><li>Reliable 2.4 GHz wireless connection</li><li>Ergonomic, lightweight design</li><li>Adjustable DPI for smooth navigation</li><li>Plug-and-play USB receiver</li></ul>
+        <div class="category"><strong>Category:</strong> <span>Computer Accessories</span></div>
+        <div class="purchase-row">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="1" max="25" value="1">
+          <button id="calculateBtn" class="button">Calculate Price</button>
+        </div>
+        <p id="total" class="total" aria-live="polite">Total: ₹800</p>
+        <p id="quantityError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="data-section">
+      <div class="section-title"><p class="eyebrow">JavaScript practice</p><h2>Available courses</h2></div>
+      <div class="data-panel">
+        <div><p class="muted">Course count: <strong id="courseCount">4</strong></p><ul id="courseList"></ul></div>
+        <div class="add-course"><label for="newCourse">Add a course</label><div class="inline-control"><input id="newCourse" type="text" placeholder="e.g. Data Structures"><button id="addCourseBtn" class="button">Add</button></div><p id="courseMessage" class="hint" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <section class="data-section object-section">
+      <div class="section-title"><p class="eyebrow">Object manipulation</p><h2>Product object</h2></div>
+      <div class="object-panel"><div><p><strong>Name:</strong> <span id="objectName"></span></p><p><strong>Price:</strong> ₹<span id="objectPrice"></span></p><p><strong>Brand:</strong> <span id="objectBrand"></span></p></div><button id="updateProductBtn" class="button button-dark">Update price & add brand</button></div>
+      <pre id="productOutput" class="code-output"></pre>
+    </section>
+  </main>
+  <footer>© 2026 TechStore · Learning project</footer>
+  <script src="script.js"></script>
+</body>
+</html>
